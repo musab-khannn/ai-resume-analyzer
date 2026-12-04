@@ -15,7 +15,7 @@ Next.js frontend  ──►  FastAPI backend
 
 ## Roadmap
 - [x] FastAPI backend skeleton
-- [ ] Resume parsing (PDF, DOCX, TXT)
+- [x] Resume parsing (PDF, DOCX, TXT)
 - [ ] Skill extraction
 - [ ] Match scoring engine
 - [ ] Next.js frontend

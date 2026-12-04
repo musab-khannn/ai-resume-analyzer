@@ -1,11 +1,12 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.parsing import UnsupportedFileError, extract_text
 
 app = FastAPI(
     title="AI Resume Analyzer API",
-    version="0.1.0",
+    version="0.2.0",
     description="Scores a resume against a job description and suggests improvements.",
 )
 
@@ -20,3 +21,25 @@ app.add_middleware(
 @app.get("/health", tags=["meta"])
 def health() -> dict:
     return {"status": "ok", "version": app.version}
+
+
+async def read_resume(file: UploadFile) -> str:
+    data = await file.read()
+    if len(data) > settings.max_upload_mb * 1024 * 1024:
+        raise HTTPException(413, f"File is larger than {settings.max_upload_mb} MB.")
+    try:
+        text = extract_text(file.filename or "", data)
+    except UnsupportedFileError as exc:
+        raise HTTPException(415, str(exc)) from exc
+    except Exception as exc:  # corrupt or encrypted files
+        raise HTTPException(422, "Could not read this file. Is it a valid document?") from exc
+    if not text:
+        raise HTTPException(422, "No text found. Scanned (image-only) PDFs are not supported yet.")
+    return text
+
+
+@app.post("/api/parse", tags=["resume"])
+async def parse_resume(file: UploadFile = File(...)) -> dict:
+    """Extract plain text from an uploaded resume."""
+    text = await read_resume(file)
+    return {"filename": file.filename, "characters": len(text), "text": text}

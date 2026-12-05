@@ -1,12 +1,14 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.parsing import UnsupportedFileError, extract_text
+from app.skills import extract_skills, group_by_category
 
 app = FastAPI(
     title="AI Resume Analyzer API",
-    version="0.2.0",
+    version="0.3.0",
     description="Scores a resume against a job description and suggests improvements.",
 )
 
@@ -43,3 +45,18 @@ async def parse_resume(file: UploadFile = File(...)) -> dict:
     """Extract plain text from an uploaded resume."""
     text = await read_resume(file)
     return {"filename": file.filename, "characters": len(text), "text": text}
+
+
+class TextIn(BaseModel):
+    text: str = Field(..., min_length=1, max_length=50_000)
+
+
+@app.post("/api/skills", tags=["resume"])
+def detect_skills(body: TextIn) -> dict:
+    """Detect known skills in any text (resume or job description)."""
+    skills = extract_skills(body.text)
+    return {
+        "count": len(skills),
+        "skills": [s.name for s in skills],
+        "by_category": group_by_category(skills),
+    }

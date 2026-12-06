@@ -18,7 +18,7 @@ Next.js frontend  ──►  FastAPI backend
 - [x] Resume parsing (PDF, DOCX, TXT)
 - [x] Skill extraction
 - [x] Match scoring engine
-- [ ] Next.js frontend
+- [x] Next.js frontend
 - [ ] Results dashboard
 - [ ] LLM-powered suggestions
 - [ ] Docker setup
@@ -32,3 +32,11 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 Open http://localhost:8000/docs for the interactive API docs.
+
+## Run the frontend
+```bash
+cd frontend
+cp .env.example .env.local      # points the UI at the API
+npm install
+npm run dev                     # http://localhost:3000
+```

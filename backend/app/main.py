@@ -1,14 +1,15 @@
-from fastapi import FastAPI, File, HTTPException, UploadFile
-from pydantic import BaseModel, Field
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 
 from app.config import settings
 from app.parsing import UnsupportedFileError, extract_text
+from app.scoring import analyze_match
 from app.skills import extract_skills, group_by_category
 
 app = FastAPI(
     title="AI Resume Analyzer API",
-    version="0.3.0",
+    version="0.4.0",
     description="Scores a resume against a job description and suggests improvements.",
 )
 
@@ -60,3 +61,12 @@ def detect_skills(body: TextIn) -> dict:
         "skills": [s.name for s in skills],
         "by_category": group_by_category(skills),
     }
+
+
+@app.post("/api/analyze", tags=["resume"])
+async def analyze(file: UploadFile = File(...), job_description: str = Form(...)) -> dict:
+    """Score an uploaded resume against a job description."""
+    if not job_description.strip():
+        raise HTTPException(422, "Job description is empty.")
+    resume_text = await read_resume(file)
+    return analyze_match(resume_text, job_description).to_dict()

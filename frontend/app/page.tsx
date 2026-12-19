@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Results from "@/components/Results";
 import { analyzeResume, type MatchResult } from "@/lib/api";
 
 const ACCEPT = ".pdf,.docx,.txt";
@@ -61,9 +62,7 @@ export default function Home() {
         {error && <p className="error">{error}</p>}
       </form>
 
-      {result && (
-        <pre className="card">{JSON.stringify(result, null, 2)}</pre>
-      )}
+      {result && <Results result={result} />}
     </>
   );
 }

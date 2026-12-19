@@ -81,3 +81,30 @@ textarea {
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .error { color: var(--bad); margin: 0; }
+
+.muted { color: var(--muted); margin: 0; }
+.small { font-size: 0.85rem; }
+
+.summary { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+
+.ring { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.ring-track { fill: none; stroke: var(--border); stroke-width: 12; }
+.ring-value { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+.ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-label strong { font-size: 2.2rem; line-height: 1; }
+.ring-label span { font-size: 0.75rem; color: var(--muted); }
+
+.bars { flex: 1; min-width: 240px; display: grid; gap: 12px; }
+.bar-head { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.bar-track { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; transition: width 0.8s ease; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.grid .card { margin: 0; }
+.grid h3 { margin: 0 0 12px; font-size: 1rem; }
+
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 12px; border-radius: 99px; font-size: 0.85rem; border: 1px solid; }
+.chip-good { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+.chip-bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.chip-neutral { color: var(--muted); border-color: var(--border); }

@@ -19,7 +19,7 @@ Next.js frontend  ──►  FastAPI backend
 - [x] Skill extraction
 - [x] Match scoring engine
 - [x] Next.js frontend
-- [ ] Results dashboard
+- [x] Results dashboard
 - [ ] LLM-powered suggestions
 - [ ] Docker setup
 - [ ] CI pipeline

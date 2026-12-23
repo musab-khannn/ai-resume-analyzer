@@ -1,5 +1,6 @@
 import type { MatchResult } from "@/lib/api";
 import ScoreRing, { scoreColor } from "./ScoreRing";
+import Suggestions from "./Suggestions";
 
 const BREAKDOWN_LABELS: Record<keyof MatchResult["breakdown"], string> = {
   skills: "Skill coverage",
@@ -43,6 +44,8 @@ export default function Results({ result }: { result: MatchResult }) {
           </p>
         </div>
       </div>
+
+      <Suggestions advice={result.advice} />
 
       <div className="grid">
         <div className="card">

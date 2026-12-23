@@ -59,10 +59,16 @@ export default function Home() {
         <button className="btn" type="submit" disabled={!canSubmit}>
           {loading ? "Analyzing…" : "Analyze resume"}
         </button>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
       </form>
 
-      {result && <Results result={result} />}
+      {loading && (
+        <div className="card skeleton" aria-busy="true">
+          <div className="skeleton-ring" />
+          <div className="skeleton-lines"><span /><span /><span /></div>
+        </div>
+      )}
+      {result && !loading && <Results result={result} />}
     </>
   );
 }

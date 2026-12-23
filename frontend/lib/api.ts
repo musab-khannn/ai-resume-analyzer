@@ -1,5 +1,16 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+export interface Suggestion {
+  title: string;
+  detail: string;
+  priority: "high" | "medium" | "low";
+}
+
+export interface Advice {
+  source: "llm" | "rules";
+  suggestions: Suggestion[];
+}
+
 export interface MatchResult {
   score: number;
   verdict: string;
@@ -11,6 +22,7 @@ export interface MatchResult {
   sections_missing: string[];
   quantified_bullets: number;
   word_count: number;
+  advice: Advice;
 }
 
 async function errorMessage(response: Response): Promise<string> {

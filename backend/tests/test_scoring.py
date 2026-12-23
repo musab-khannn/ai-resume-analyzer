@@ -69,3 +69,14 @@ def test_analyze_requires_job_description():
         files={"file": ("cv.txt", RESUME.encode(), "text/plain")},
     )
     assert response.status_code == 422
+
+
+def test_analyze_includes_advice():
+    response = client.post(
+        "/api/analyze",
+        data={"job_description": JOB},
+        files={"file": ("cv.txt", RESUME.encode(), "text/plain")},
+    )
+    advice = response.json()["advice"]
+    assert advice["source"] in {"llm", "rules"}
+    assert len(advice["suggestions"]) >= 1
